@@ -20,7 +20,7 @@
       </form>
       <div class="flex items-center gap-5 text-sm">
         <a href="#footer" class="hover:text-[#687663]">Mi cuenta</a>
-        <a href="producto.html" class="relative" aria-label="Bolsa de compra, artículos añadidos">Bolsa <span data-cart-count class="ml-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#26352c] px-1 text-[10px] text-white">0</span></a>
+        <a href="carrito.html" class="relative" aria-label="Carrito de compra, artículos añadidos">Carrito <span data-cart-count class="ml-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#26352c] px-1 text-[10px] text-white">0</span></a>
       </div>
       <nav aria-label="Navegación principal" class="order-4 flex w-full justify-center gap-8 border-t border-[#e7e4dc] pt-4 text-xs uppercase tracking-[0.14em] md:order-none md:w-auto md:border-0 md:pt-0">
         <a href="index.html" class="hover:text-[#687663]">Inicio</a>
@@ -70,23 +70,30 @@
             <button type="button" id="quantity-increase" class="h-11 w-11 text-lg hover:bg-[#eceae3]" aria-label="Aumentar cantidad">+</button>
           </div>
         </div>
-        <button id="add-to-cart" type="button" class="mt-6 w-full bg-[#26352c] px-6 py-4 text-sm uppercase tracking-[0.15em] text-white transition hover:bg-[#3b4c40]">Añadir a la bolsa</button>
+        <button id="add-to-cart" type="button" class="mt-6 w-full bg-[#26352c] px-6 py-4 text-sm uppercase tracking-[0.15em] text-white transition hover:bg-[#3b4c40]">Agregar al carrito</button>
         <p id="cart-message" class="mt-3 min-h-5 text-sm text-[#526b54]" aria-live="polite"></p>
 
-        <div id="details" class="mt-5 border-t border-[#d9d8d0]">
-          <details class="border-b border-[#d9d8d0] py-5" open>
-            <summary class="cursor-pointer text-sm font-medium">Descripción y materiales</summary>
-            <p id="product-description" class="mt-3 text-sm leading-7 text-[#656a62]">Lino europeo de tacto suave, con botones naturales y acabado ligero.</p>
-          </details>
-          <details class="border-b border-[#d9d8d0] py-5">
-            <summary class="cursor-pointer text-sm font-medium">Cómo llevarla</summary>
-            <p id="product-uses" class="mt-3 text-sm leading-7 text-[#656a62]">Ideal para jornadas luminosas, escapadas de fin de semana o una cena informal.</p>
-          </details>
+        <div class="mt-5 border-t border-[#d9d8d0]">
           <details class="border-b border-[#d9d8d0] py-5">
             <summary class="cursor-pointer text-sm font-medium">Envíos y devoluciones</summary>
             <p class="mt-3 text-sm leading-7 text-[#656a62]">Envío estándar gratuito en Francia a partir de 120 €. Cambios y devoluciones disponibles durante 30 días.</p>
           </details>
         </div>
+      </div>
+    </section>
+
+    <section id="details" aria-labelledby="details-title" class="mt-16 border-t border-[#d9d8d0] pt-12">
+      <p class="mb-2 text-xs uppercase tracking-[0.2em] text-[#687663]">Sobre la prenda</p>
+      <h2 id="details-title" class="mb-8 font-serif text-3xl sm:text-4xl">Descripción detallada</h2>
+      <div class="grid gap-8 md:grid-cols-2 md:gap-16">
+        <article>
+          <h3 class="mb-3 text-xs uppercase tracking-[0.16em] text-[#26352c]">Materiales</h3>
+          <p id="product-description" class="text-sm leading-7 text-[#656a62]">Lino europeo de tacto suave, con botones naturales y acabado ligero.</p>
+        </article>
+        <article>
+          <h3 class="mb-3 text-xs uppercase tracking-[0.16em] text-[#26352c]">Uso recomendado</h3>
+          <p id="product-uses" class="text-sm leading-7 text-[#656a62]">Ideal para jornadas luminosas, escapadas de fin de semana o una cena informal.</p>
+        </article>
       </div>
     </section>
 
@@ -217,7 +224,7 @@
       document.querySelectorAll('[data-cart-count]').forEach((badge) => {
         badge.textContent = String(nextCount);
       });
-      cartMessage.textContent = `${activeProduct.name} · talla ${productSize.value} añadido a la bolsa.`;
+      cartMessage.textContent = `${activeProduct.name} · talla ${productSize.value} añadido al carrito.`;
     });
 
     const savedCount = Number(localStorage.getItem('maison-aurore-cart') || 0);
